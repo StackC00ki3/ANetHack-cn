@@ -63,9 +63,11 @@ class NetHackActivity : AppCompatActivity() {
         initBackNavigation()
         if (CrashReporter.hasUnseenCrash())
             showCrashReportDialog()
-        AssetsLoader(this).loadAssets(
+        val assetsLoader = AssetsLoader(this)
+        assetsLoader.loadAssets(
             listOf("nethackdir", "logs", "conf"), false
         ) { overwrite ->
+            assetsLoader.syncFiles(BUNDLED_READONLY_DATA_FILES)
             processLogs()
             processConf(overwrite)
             nethack.run()
@@ -440,6 +442,12 @@ class NetHackActivity : AppCompatActivity() {
         private const val KEY_PRESS_COOLDOWN_MS = 200L
         /** 允许排队等待执行的玩家输入条数；超出的按键直接丢弃而不是堆进队列。 */
         private const val MAX_PENDING_INPUT = 2
+        /** 随 APK 打包的只读游戏数据文件；升级覆盖安装时同步更新，避免旧版 nhdat 残留。 */
+        private val BUNDLED_READONLY_DATA_FILES = listOf(
+            "nethackdir/nhdat",
+            "nethackdir/symbols",
+            "nethackdir/license"
+        )
     }
 
 }
