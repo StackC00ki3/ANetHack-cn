@@ -81,7 +81,7 @@ android {
         releaseKeyPassword
     ).all { !it.isNullOrBlank() }
 
-    val versionNameValue = "5.0.1.a2.3"
+    val versionNameValue = "5.0.1.a2.4"
 
     defaultConfig {
         applicationId = "com.yywspace.anethack.cn"
